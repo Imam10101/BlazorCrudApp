@@ -1,0 +1,61 @@
+﻿@page "/clients"
+@using BlazorApplication.Models
+
+<h1 class="text-center mb-3">List of Clients</h1>
+<a class="btn btn-primary mb-3" href="/clients/create">New Client</a>
+
+@if(clients == null)
+{
+    <p><em>Loading.....</em></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>E-mail</th>
+                <th>Phone</th>
+                <th>Status</th>
+                <th>CreatedAt</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(var item in clients)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@(item.FirstName + " " + item.LastName)</td>
+                    <td>@item.Email</td>
+                    <td>@item.Phone</td>
+                    <td>@item.Status</td>
+                    <td>@item.CreatedAt.ToShortDateString()</td>
+                    <td style="white-space:nowrap">
+                        <a class="btn btn-primary btn-sm" href="/Clients/Edit/@item.Id">Edit</a>
+                        <a class="btn btn-danger btn-sm" href="/Clients/Delete/@item.Id">Delete</a>
+
+                    </td>
+
+
+
+
+
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+@inject HttpClient Http
+@code {
+    private List<Client>? clients;
+
+   
+
+    protected override async Task OnInitializedAsync()
+    {
+        clients = await Http.GetFromJsonAsync<List<Client>>("https://localhost:1010/api/Clients");
+    }
+}
+

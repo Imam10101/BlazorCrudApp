@@ -1,0 +1,41 @@
+﻿@page "/Clients/Delete/{Id:int}"
+@using BlazorApplication.Models;
+@using System.Text.Json.Nodes;
+@inject HttpClient Http;
+@inject NavigationManager navManger;
+
+
+<h1 class="mb-3">Delete Client</h1>
+<p>Are you sure you want to Delete this ??</p>
+<button class="btn btn-danger" @onclick="DeleteClient">Delete</button>
+<a class="btn btn-outline-success" href="/Clients">Cancel</a>
+@if (IsUpdateSuccessful)
+{
+    <div class="alert alert-success" role="alert">
+        Client Deleted successfully!
+    </div>
+}
+
+@code {
+
+    [Parameter]
+    public int Id { get; set; }
+    public bool IsUpdateSuccessful;
+
+    protected async Task DeleteClient()
+    {
+        var response = await Http.DeleteAsync("https://localhost:1010/api/Clients/" + Id);
+
+        if (response.IsSuccessStatusCode)
+        {
+            IsUpdateSuccessful = true;
+            StateHasChanged();
+
+            
+            await Task.Delay(2000);
+
+            navManger.NavigateTo("/Clients");
+        }
+      
+    }
+}
